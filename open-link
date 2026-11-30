@@ -1,0 +1,44 @@
+#!/usr/bin/python3 -I
+"""Native messaging host: opens one http(s) link in the default browser."""
+import json
+import os
+import struct
+import subprocess
+import sys
+from urllib.parse import urlsplit
+
+
+def allowed(url):
+    # Must be a real web address; this also rules out anything xdg-open could
+    # read as an option or a local file.
+    if not isinstance(url, str) or len(url) > 16384 or not url.isprintable() or " " in url:
+        return False
+    try:
+        parts = urlsplit(url)
+        return parts.scheme in ("http", "https") and bool(parts.hostname)
+    except ValueError:
+        return False
+
+
+def main():
+    size = sys.stdin.buffer.read(4)
+    if len(size) != 4:
+        return
+    ok = False
+    try:
+        url = json.loads(sys.stdin.buffer.read(struct.unpack("=I", size)[0])).get("url")
+        if allowed(url):
+            env = {k: v for k, v in os.environ.items() if not k.startswith("CHROME_")}
+            subprocess.Popen(["xdg-open", url], env=env, start_new_session=True,
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL)
+            ok = True
+    except (ValueError, AttributeError, OSError):
+        pass
+    reply = json.dumps({"ok": ok}).encode()
+    sys.stdout.buffer.write(struct.pack("=I", len(reply)) + reply)
+    sys.stdout.buffer.flush()
+
+
+if __name__ == "__main__":
+    main()

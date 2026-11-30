@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Link opener",
+  "version": "1.0",
+  "description": "Opens chat links in the default browser.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAph5qkFunyUOW8UpYoN5pXY3fiif/o1fSRyfDpu893ECkcQ+Iewkh9WS+UnXZu1aqbNv+bDAYInxjszIXOmuOq7SdfXwSs3CanpDQ/I72QB1eLUcoc3aiWavMh3o2bcUtZuKHHgwJ/OoXIGkQ9E1kLCy75z+/VxhCtFlOBZnrknJX2T90Ev8L3F+8Od3RyOJmn2BNTFngtepzdtngCoMnjMd6OxY69N6RAxnXS5VHuL7EscjH36vGFEnZCT4nKsD/jSa+7qJJtP9bGuZnAVNhOZHWwjVf+f5eqjbjlTIEwufBrXbMuUkhtnIOjuhytgrPuGKnzkDRXyvqAdBakbga7QIDAQAB",
+  "permissions": [
+    "webNavigation",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

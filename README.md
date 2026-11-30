@@ -38,7 +38,9 @@ The tray icon:
 - Tray: click the icon to show or hide the window; right-click for Quit. Minimise
   hides it. Closing it reopens WhatsApp hidden after a few seconds (this ends any
   call in progress). Only Quit stops the app.
-- Links clicked in chats open in this Chromium profile, not your usual browser.
+- Links clicked in chats open in your default browser. A small bundled extension passes
+  the address of newly opened tabs to `xdg-open`; it cannot read page content. A blank
+  window may flash briefly.
 - Updates come from the system `chromium` package.
 
 ## Not tested

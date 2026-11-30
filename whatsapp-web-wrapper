@@ -10,6 +10,7 @@ mkdir -p "$PROFILE"
 # --password-store=basic: no keyring unlock prompt.
 # The disabled features are Chromium extras this window never uses: on-device AI
 # models (they logged GPU errors), translate, and a pre-started spare process.
+# link-opener, the only extension allowed, sends chat links to the default browser.
 # Site isolation, the sandbox and security updates are left on.
 set -- chromium \
     --user-data-dir="$PROFILE" \
@@ -17,9 +18,10 @@ set -- chromium \
     --app=https://web.whatsapp.com/ \
     --password-store=basic \
     --no-first-run \
-    --disable-extensions \
+    --load-extension="$APPDIR/link-opener" \
+    --disable-extensions-except="$APPDIR/link-opener" \
     --disable-sync \
-    --disable-features=OptimizationGuideOnDeviceModel,OptimizationGuideModelDownloading,OptimizationHints,OnDeviceHeadProviderNonIncognito,Translate,SpareRendererForSitePerProcess \
+    --disable-features=OptimizationGuideOnDeviceModel,OptimizationGuideModelDownloading,OptimizationHints,OnDeviceHeadProviderNonIncognito,Translate,SpareRendererForSitePerProcess,DisableLoadExtensionCommandLineSwitch \
     "$@"
 
 # The tray starts Chromium and keeps one copy running. Without the tray's
