@@ -1,0 +1,30 @@
+#!/bin/sh
+# Unofficial window for the official https://web.whatsapp.com, run in Chromium
+# with its own profile. Not made or endorsed by WhatsApp or Meta.
+CLASS=WhatsAppWebWrapper
+APPDIR="${XDG_DATA_HOME:-$HOME/.local/share}/whatsapp-web-wrapper"
+PROFILE="$APPDIR/profile"
+
+umask 077
+mkdir -p "$PROFILE"
+# --password-store=basic: no keyring unlock prompt.
+# The disabled features are Chromium extras this window never uses: on-device AI
+# models (they logged GPU errors), translate, and a pre-started spare process.
+# Site isolation, the sandbox and security updates are left on.
+set -- chromium \
+    --user-data-dir="$PROFILE" \
+    --class="$CLASS" \
+    --app=https://web.whatsapp.com/ \
+    --password-store=basic \
+    --no-first-run \
+    --disable-extensions \
+    --disable-sync \
+    --disable-features=OptimizationGuideOnDeviceModel,OptimizationGuideModelDownloading,OptimizationHints,OnDeviceHeadProviderNonIncognito,Translate,SpareRendererForSitePerProcess \
+    "$@"
+
+# The tray starts Chromium and keeps one copy running. Without the tray's
+# libraries, fall back to a plain window.
+if /usr/bin/python3 -c 'import gi; gi.require_version("Wnck", "3.0"); gi.require_version("Gtk", "3.0")' 2>/dev/null; then
+    exec /usr/bin/python3 "$APPDIR/tray.py" "$APPDIR/lock" "$CLASS" "$@"
+fi
+exec "$@"
