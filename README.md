@@ -1,3 +1,5 @@
+<p align="center"><img src="icon.svg" width="112" alt="Logo: a white chat bubble on indigo"></p>
+
 # WhatsApp Web (unofficial)
 
 A launcher that opens the official https://web.whatsapp.com in its own Chromium
@@ -10,6 +12,17 @@ Without the bindings it still runs, as a plain window with no tray.
 
 "WhatsApp" is a trademark of its owner and is used here only to say what this opens.
 
+## Pictures
+The official WhatsApp Web login page in the app's window (QR code blurred). The page
+and the WhatsApp logo on it belong to WhatsApp and are not part of this project.
+
+![The app window showing the WhatsApp Web login page](screenshots/window.png)
+
+The tray icon:
+
+<img src="screenshots/tray.png" width="68" alt="The chat bubble icon in the system tray">
+
+## Use
 - Install: `./install.sh`
 - Run: desktop icon or app menu, "WhatsApp Web (unofficial)", or `~/.local/bin/whatsapp-web-wrapper`
 - Link: on the phone, WhatsApp > Linked devices > Link a device, then scan the QR code
@@ -29,5 +42,5 @@ Without the bindings it still runs, as a plain window with no tray.
 - Updates come from the system `chromium` package.
 
 ## Not tested
-Notifications while hidden, calls, file transfers, logging out with the app open,
+The tray icon's clicks and menu, staying signed in after a restart, notifications while hidden, calls, file transfers, logging out with the app open,
 and other desktops or Wayland.
